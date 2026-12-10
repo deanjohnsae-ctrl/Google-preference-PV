@@ -4,10 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ಪ್ರಜಾವಾಣಿ · Google banner</title>
+  <link rel="preconnect" href="https://fea.assettype.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@600;700;800&display=swap" rel="stylesheet">
   <style id="pv-google-banner-styles">
+    @font-face {
+      font-family: PvHeadlineSemiBold;
+      src: url("https://fea.assettype.com/tpml/assets/PvHeadlineSemibold3.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: PvTextSemiBold;
+      src: url("https://fea.assettype.com/tpml/assets/PrajavaniTextSemibold.woff2") format("woff2");
+      font-display: swap;
+    }
+
     .pv-google-slot {
       container-type: inline-size;
       margin-block: 20px;
@@ -117,16 +130,19 @@
       filter: invert(1);
     }
 
-    .pv-google-banner__description { display: none; }
+    .pv-google-banner__description {
+      display: none;
+      font: 400 12px/1.5 PvTextSemiBold, "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+    }
 
     .pv-google-banner__title {
       margin: 0;
       color: var(--pv-ink);
-      font: 700 clamp(12px, 4.45cqi, 14px)/20px "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+      font: 400 clamp(12px, 4.45cqi, 14px)/20px PvHeadlineSemiBold, "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
       text-align: start;
     }
 
-    .pv-google-banner__title strong { color: var(--pv-blue); font-weight: 800; }
+    .pv-google-banner__title strong { color: var(--pv-blue); font-weight: inherit; }
 
     .pv-google-banner__action {
       position: relative;
@@ -265,7 +281,6 @@
           display: block;
           margin: 4px 0 0;
           color: #ccdcf4;
-          font: 600 12px/1.5 "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
         }
 
         .pv-google-banner__action { grid-column: 3; grid-row: 1; inline-size: 190px; min-block-size: 46px; font-size: 13px; }
