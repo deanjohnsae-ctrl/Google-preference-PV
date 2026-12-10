@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ಪ್ರಜಾವಾಣಿ · Google banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@600;700;800&display=swap" rel="stylesheet">
+  <style id="pv-google-banner-styles">
+    .pv-google-slot {
+      container-type: inline-size;
+      margin-block: 20px;
+    }
+
+    .pv-google-banner {
+      --pv-ink: #f4f7ff;
+      --pv-blue: #b8d6ff;
+      --pv-brand-width: clamp(68px, 24cqi, 85px);
+      --pv-banner-height: 77px;
+      --pv-flip-duration: 560ms;
+      --pv-flip-angle: 0deg;
+      --pv-google-mark: url("data:image/png;base64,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");
+      position: relative;
+      block-size: var(--pv-banner-height);
+      perspective: 850px;
+    }
+
+    .pv-google-banner__card {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--pv-flip-angle));
+    }
+
+    .pv-google-banner__panel {
+      --pv-panel-background: linear-gradient(108deg, #13244c, #1a3876 54%, #22519a);
+      --pv-panel-border: #426fb4;
+      --pv-divider: #9dc9ff90;
+      --pv-divider-spark: #73cfff;
+      --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #519afe5c, #3f80e539 34%, transparent 70%);
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: var(--pv-brand-width) minmax(0, 1fr) 47px;
+      grid-template-rows: 26px 44px;
+      align-content: center;
+      align-items: center;
+      gap: 2px 8px;
+      overflow: hidden;
+      padding-inline: 10px;
+      border: 1px solid var(--pv-panel-border);
+      border-radius: 4px;
+      background: var(--pv-panel-background);
+      backface-visibility: hidden;
+      color: var(--pv-ink);
+    }
+
+    .pv-google-banner__panel--discover {
+      visibility: hidden;
+      transform: rotateX(180deg);
+    }
+
+    .pv-google-banner__panel[data-color="green"] {
+      --pv-blue: #baf6d7;
+      --pv-panel-background: linear-gradient(108deg, #102f28, #164b39 54%, #196249);
+      --pv-panel-border: #3c8970;
+      --pv-divider: #91ecd095;
+      --pv-divider-spark: #88f3ba;
+      --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #34a85365, #20aa922b 34%, transparent 70%);
+    }
+
+    .pv-google-banner__panel[data-color="red"] {
+      --pv-blue: #ffd5ce;
+      --pv-panel-background: linear-gradient(108deg, #431b2b, #642432 54%, #892d3c);
+      --pv-panel-border: #bc6070;
+      --pv-divider: #ffaaa197;
+      --pv-divider-spark: #ff9689;
+      --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #ea43356e, #ff77632d 34%, transparent 70%);
+    }
+
+    .pv-google-banner__panel[data-color="yellow"] {
+      --pv-blue: #ffe4a9;
+      --pv-panel-background: linear-gradient(108deg, #382810, #563a17 54%, #77551d);
+      --pv-panel-border: #ba8d42;
+      --pv-divider: #ffdc8197;
+      --pv-divider-spark: #ffdb6d;
+      --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #fbbc0554, #e4a32e27 34%, transparent 70%);
+    }
+
+    .pv-google-banner[data-ready] .pv-google-banner__panel--discover { visibility: visible; }
+
+    .pv-google-banner__copy {
+      position: relative;
+      grid-column: 2 / -1;
+      grid-row: 1;
+      min-inline-size: 0;
+    }
+
+    .pv-google-banner__identity {
+      position: relative;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      grid-column: 1;
+      grid-row: 1 / -1;
+      min-block-size: 52px;
+      padding-inline-end: 6px;
+      border-inline-end: 1px solid var(--pv-divider);
+    }
+
+    .pv-google-banner__wordmark {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      filter: invert(1);
+    }
+
+    .pv-google-banner__description { display: none; }
+
+    .pv-google-banner__title {
+      margin: 0;
+      color: var(--pv-ink);
+      font: 700 clamp(12px, 4.45cqi, 14px)/20px "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+      text-align: start;
+    }
+
+    .pv-google-banner__title strong { color: var(--pv-blue); font-weight: 800; }
+
+    .pv-google-banner__action {
+      position: relative;
+      display: grid;
+      place-items: center;
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: start;
+      inline-size: min(152px, 100%);
+      min-block-size: 44px;
+      border-radius: 999px;
+      color: #10396c;
+      font: 700 12px/1.2 system-ui, sans-serif;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .pv-google-banner__pill {
+      box-sizing: border-box;
+      display: flex;
+      place-items: center;
+      justify-content: center;
+      gap: 5px;
+      inline-size: 100%;
+      min-block-size: 36px;
+      padding-inline: 8px;
+      border: 1px solid #c3f5ff;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 2px 8px #50caff65;
+    }
+
+    .pv-google-banner__action:hover .pv-google-banner__pill {
+      border-color: #83bbf1;
+    }
+
+    .pv-google-banner__google-mark {
+      display: block;
+      flex: none;
+      inline-size: 16px;
+      aspect-ratio: 1;
+      background: var(--pv-google-mark) center / contain no-repeat;
+    }
+
+    .pv-google-banner__icon {
+      display: grid;
+      flex: none;
+      place-items: center;
+      inline-size: 16px;
+      block-size: 16px;
+      border-radius: 50%;
+      background: #f3fcffe6;
+      color: #1254ac;
+    }
+
+    .pv-google-banner__icon svg { display: block; inline-size: 11px; block-size: 11px; }
+
+    .pv-google-banner a:focus-visible { outline: 2px solid #c1dcff; outline-offset: 1px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pv-google-banner[data-flipping] .pv-google-banner__card {
+        transition: transform var(--pv-flip-duration) cubic-bezier(.46, .04, .24, 1);
+      }
+
+      .pv-google-banner[data-ready] .pv-google-banner__panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: var(--pv-panel-glow);
+        animation: pv-google-blue-drift 5s ease-in-out infinite alternate;
+      }
+
+      .pv-google-banner__panel[data-divider-highlight] .pv-google-banner__identity::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: -1px;
+        inline-size: 2px;
+        block-size: 15px;
+        border-radius: 999px;
+        background: linear-gradient(transparent, var(--pv-ink) 60%, transparent);
+        box-shadow: 0 0 6px var(--pv-divider-spark);
+        pointer-events: none;
+        animation: pv-google-divider-highlight 480ms ease-out both;
+      }
+
+      @keyframes pv-google-blue-drift {
+        from { transform: translateX(-46%); }
+        to { transform: translateX(46%); }
+      }
+
+      @keyframes pv-google-divider-highlight {
+        from { opacity: 0; }
+        20%, 65% { opacity: 1; }
+        to { inset-block-start: 100%; opacity: 0; transform: translateY(-100%); }
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pv-google-banner__panel {
+        grid-template-columns: var(--pv-brand-width) minmax(0, 1fr);
+        column-gap: 10px;
+        padding-inline: 9px;
+      }
+
+      .pv-google-banner__identity { padding-inline-end: 9px; }
+      .pv-google-banner__copy { transform: translateY(3px); }
+      .pv-google-banner__title { text-align: center; }
+      .pv-google-banner__action { justify-self: center; }
+
+    }
+
+    @media (min-width: 768px) {
+      .pv-google-banner { --pv-banner-height: 112px; }
+
+      @container (min-width: 720px) {
+        .pv-google-banner__panel {
+          grid-template-columns: 126px minmax(0, 1fr) auto;
+          grid-template-rows: auto;
+          gap: 16px;
+          padding-inline: 18px 30px;
+        }
+
+        .pv-google-banner__identity { padding-inline-end: 14px; }
+        .pv-google-banner__copy { grid-column: 2; }
+
+        .pv-google-banner__title {
+          margin: 0;
+          font-size: clamp(19px, calc(5.4cqi - 19.9px), 24px);
+          line-height: 1.4;
+          text-align: start;
+        }
+
+        .pv-google-banner__description {
+          display: block;
+          margin: 4px 0 0;
+          color: #ccdcf4;
+          font: 600 12px/1.5 "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+        }
+
+        .pv-google-banner__action { grid-column: 3; grid-row: 1; inline-size: 190px; min-block-size: 46px; font-size: 13px; }
+
+        .pv-google-banner__pill {
+          gap: 8px;
+          min-block-size: 46px;
+          padding-inline: 15px;
+        }
+
+        .pv-google-banner__icon { inline-size: 20px; block-size: 20px; }
+        .pv-google-banner__icon svg { inline-size: 13px; block-size: 13px; }
+        .pv-google-banner__pill .pv-google-banner__google-mark { inline-size: 19px; }
+      }
+    }
+  </style>
+  <style>
+    /* Preview only. The live article column supplies the width in production. */
+    body { margin: 0; background: #fff; }
+    main { inline-size: min(812px, calc(100% - 32px)); margin: 48px auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="pv-google-slot">
+      <aside class="pv-google-banner" aria-label="ಗೂಗಲ್‌ನಲ್ಲಿ ಪ್ರಜಾವಾಣಿ" data-side="favorites">
+        <div class="pv-google-banner__card">
+          <section class="pv-google-banner__panel pv-google-banner__panel--favorites" aria-labelledby="pv-favorites-title" data-color="blue">
+            <div class="pv-google-banner__identity">
+              <img class="pv-google-banner__wordmark" src="prajavani-wordmark.svg" width="171" height="38" alt="">
+            </div>
+            <div class="pv-google-banner__copy">
+              <p class="pv-google-banner__title" id="pv-favorites-title">ಗೂಗಲ್‌ನಲ್ಲಿ <strong>ಇನ್ನಷ್ಟು ಪ್ರಜಾವಾಣಿ</strong></p>
+              <p class="pv-google-banner__description">ಮೆಚ್ಚಿನ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿದರೆ ನಮ್ಮ ಸುದ್ದಿಗಳು ಹೆಚ್ಚಾಗಿ ಕಾಣಬಹುದು</p>
+            </div>
+            <a class="pv-google-banner__action" href="https://www.google.com/preferences/favorites?q=prajavani.net" aria-label="Add to favorites to see more Prajavani stories on Google" lang="en">
+              <span class="pv-google-banner__pill">
+                <span class="pv-google-banner__google-mark" aria-hidden="true"></span>
+                <span>Add to favorites</span>
+                <span class="pv-google-banner__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 12 12 4M5 4h7v7" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </section>
+          <section class="pv-google-banner__panel pv-google-banner__panel--discover" aria-labelledby="pv-discover-title" data-color="green" aria-hidden="true" inert>
+            <div class="pv-google-banner__identity">
+              <img class="pv-google-banner__wordmark" src="prajavani-wordmark.svg" width="171" height="38" alt="">
+            </div>
+            <div class="pv-google-banner__copy">
+              <p class="pv-google-banner__title" id="pv-discover-title"><strong lang="en">Discover</strong>ನಲ್ಲಿ ಹೊಸ ಸುದ್ದಿ ನೋಡಿ</p>
+              <p class="pv-google-banner__description"><span lang="en">Discover</span> ಫೀಡ್ ಹುಡುಕಲು Google ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ</p>
+            </div>
+            <a class="pv-google-banner__action" href="https://support.google.com/websearch/answer/2819496?hl=en-IN" aria-label="Google Discover guide to finding stories in your feed" lang="en">
+              <span class="pv-google-banner__pill">
+                <span class="pv-google-banner__google-mark" aria-hidden="true"></span>
+                <span>Google Discover</span>
+                <span class="pv-google-banner__icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4 12 12 4M5 4h7v7" />
+                  </svg>
+                </span>
+              </span>
+            </a>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    for (const banner of document.querySelectorAll('.pv-google-banner')) {
+      const card = banner.querySelector('.pv-google-banner__card');
+      const panels = [...card.querySelectorAll('.pv-google-banner__panel')];
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const sides = ['favorites', 'discover'];
+      const colors = ['blue', 'green', 'red', 'yellow'];
+      let current = 0;
+      let hovered = false;
+      let flipping = false;
+      let timer;
+      let completion;
+
+      function scheduleFlip() {
+        clearTimeout(timer);
+        if (!hovered && !flipping && !document.hidden && !card.contains(document.activeElement)) {
+          timer = setTimeout(flip, 7000);
+        }
+      }
+
+      function finishFlip() {
+        if (!flipping) return;
+        clearTimeout(completion);
+        flipping = false;
+        delete banner.dataset.flipping;
+        banner.style.setProperty('--pv-flip-angle', current === 1 ? '180deg' : '0deg');
+        panels[current].inert = false;
+        panels[current].removeAttribute('aria-hidden');
+        if (motion.matches) panels[current].dataset.dividerHighlight = '';
+        scheduleFlip();
+      }
+
+      function flip() {
+        if (flipping) return;
+        const outgoing = panels[current];
+        delete outgoing.dataset.dividerHighlight;
+        outgoing.inert = true;
+        outgoing.setAttribute('aria-hidden', 'true');
+
+        current = 1 - current;
+        const nextColors = colors.filter(color => color !== outgoing.dataset.color);
+        panels[current].dataset.color = nextColors[Math.floor(Math.random() * nextColors.length)];
+        banner.dataset.side = sides[current];
+        flipping = true;
+
+        if (!motion.matches) {
+          finishFlip();
+          return;
+        }
+
+        banner.dataset.flipping = '';
+        banner.style.setProperty('--pv-flip-angle', current === 1 ? '180deg' : '360deg');
+        const duration = parseFloat(getComputedStyle(banner).getPropertyValue('--pv-flip-duration'));
+        completion = setTimeout(finishFlip, duration + 100);
+      }
+
+      card.addEventListener('transitionend', event => {
+        if (event.target === card && event.propertyName === 'transform') finishFlip();
+      });
+      card.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') {
+          hovered = true;
+          scheduleFlip();
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        hovered = false;
+        scheduleFlip();
+      });
+      card.addEventListener('focusin', scheduleFlip);
+      card.addEventListener('focusout', () => queueMicrotask(scheduleFlip));
+      document.addEventListener('visibilitychange', scheduleFlip);
+      motion.addEventListener('change', () => {
+        if (!motion.matches && flipping) finishFlip();
+      });
+
+      banner.dataset.ready = '';
+      scheduleFlip();
+    }
+  </script>
+</body>
+</html>
