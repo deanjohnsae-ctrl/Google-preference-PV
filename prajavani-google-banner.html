@@ -429,7 +429,7 @@
           overflow: hidden;
           background: linear-gradient(135deg, #e4162b 0%, #b2112a 52%, #7f0b1e 100%);
           background-size: 170% 170%;
-          box-shadow: 0 2px 7px #7f0b1e59, inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff1f;
+          box-shadow: inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff1f;
           animation: fcta-flow 8s ease-in-out infinite;
           will-change: background-position;
         }
@@ -476,7 +476,7 @@
         .fcta-row--a { font-size: 13px; }
         .fcta-atext { display: inline-flex; align-items: center; gap: 5px; }
 
-        /* plus button on line B — small yellow circle with a red "+" */
+        /* plus button on line B — small yellow circle with a centred SVG "+" */
         .fcta-plus {
           display: inline-grid;
           place-items: center;
@@ -484,10 +484,8 @@
           border-radius: 50%;
           background: #ffc83d;
           color: #000;
-          font-size: 12px;
-          font-weight: 800;
-          line-height: 1;
         }
+        .fcta-plus svg { inline-size: 9px; block-size: 9px; display: block; }
 
         @media (prefers-reduced-motion: reduce) {
           .fcta-pill, .fcta-track { animation: none; }
@@ -516,7 +514,7 @@
               <span class="fcta-atext"><span>ನೈಜ ಸುದ್ದಿಗೆ</span></span>
             </div>
             <div class="fcta-row" data-max="14">
-              <span class="fcta-atext"><span class="fcta-plus">+</span><span>ಫಾಲೋ ಮಾಡಿ</span></span>
+              <span class="fcta-atext"><span class="fcta-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><span>ಫಾಲೋ ಮಾಡಿ</span></span>
             </div>
             <div class="fcta-row fcta-row--a" data-max="20">
               <span class="fcta-atext"><span>ನೈಜ ಸುದ್ದಿಗೆ</span></span>
