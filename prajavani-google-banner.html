@@ -52,6 +52,7 @@
       --pv-divider: #9dc9ff90;
       --pv-divider-spark: #73cfff;
       --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #519afe5c, #3f80e539 34%, transparent 70%);
+      --pv-cta-ink: #10396c;
       position: absolute;
       inset: 0;
       box-sizing: border-box;
@@ -82,6 +83,7 @@
       --pv-divider: #91ecd095;
       --pv-divider-spark: #88f3ba;
       --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #34a85365, #20aa922b 34%, transparent 70%);
+      --pv-cta-ink: #0f6b4f;
     }
 
     .pv-google-banner__panel[data-color="red"] {
@@ -91,6 +93,7 @@
       --pv-divider: #ffaaa197;
       --pv-divider-spark: #ff9689;
       --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #ea43356e, #ff77632d 34%, transparent 70%);
+      --pv-cta-ink: #b3122a;
     }
 
     .pv-google-banner__panel[data-color="yellow"] {
@@ -100,6 +103,7 @@
       --pv-divider: #ffdc8197;
       --pv-divider-spark: #ffdb6d;
       --pv-panel-glow: radial-gradient(ellipse at 50% 90%, #fbbc0554, #e4a32e27 34%, transparent 70%);
+      --pv-cta-ink: #8a5a12;
     }
 
     .pv-google-banner[data-ready] .pv-google-banner__panel--discover { visibility: visible; }
@@ -132,7 +136,8 @@
 
     .pv-google-banner__description {
       display: none;
-      font: 400 12px/1.5 PvTextSemiBold, "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
+      color: #fff;
+      font: 400 14px/1.5 PvTextSemiBold, "Noto Sans Kannada", "Nirmala UI", Tunga, sans-serif;
     }
 
     .pv-google-banner__title {
@@ -154,7 +159,7 @@
       inline-size: min(152px, 100%);
       min-block-size: 44px;
       border-radius: 999px;
-      color: #10396c;
+      color: var(--pv-cta-ink);
       font: 700 12px/1.2 system-ui, sans-serif;
       text-decoration: none;
       white-space: nowrap;
@@ -169,14 +174,14 @@
       inline-size: 100%;
       min-block-size: 36px;
       padding-inline: 8px;
-      border: 1px solid #c3f5ff;
+      border: 1px solid #0000000f;
       border-radius: 999px;
       background: #fff;
-      box-shadow: 0 2px 8px #50caff65;
+      box-shadow: 0 2px 8px #0000002e;
     }
 
     .pv-google-banner__action:hover .pv-google-banner__pill {
-      border-color: #83bbf1;
+      border-color: #00000024;
     }
 
     .pv-google-banner__google-mark {
@@ -195,7 +200,7 @@
       block-size: 16px;
       border-radius: 50%;
       background: #f3fcffe6;
-      color: #1254ac;
+      color: var(--pv-cta-ink);
     }
 
     .pv-google-banner__icon svg { display: block; inline-size: 11px; block-size: 11px; }
@@ -205,6 +210,16 @@
     @media (prefers-reduced-motion: no-preference) {
       .pv-google-banner[data-flipping] .pv-google-banner__card {
         transition: transform var(--pv-flip-duration) cubic-bezier(.46, .04, .24, 1);
+      }
+
+      /* arrow bobs diagonally (up-right <-> back) to draw attention */
+      .pv-google-banner__icon svg {
+        animation: pv-google-arrow-nudge 1.3s ease-in-out infinite;
+      }
+
+      @keyframes pv-google-arrow-nudge {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(2.5px, -2.5px); }
       }
 
       .pv-google-banner[data-ready] .pv-google-banner__panel::before {
@@ -244,16 +259,43 @@
 
     @media (max-width: 767px) {
       .pv-google-banner__panel {
-        grid-template-columns: var(--pv-brand-width) minmax(0, 1fr);
+        grid-template-columns: var(--pv-brand-width) minmax(0, 1fr) auto;
+        grid-template-rows: auto;
         column-gap: 10px;
         padding-inline: 9px;
       }
 
       .pv-google-banner__identity { padding-inline-end: 9px; }
-      .pv-google-banner__copy { transform: translateY(3px); }
-      .pv-google-banner__title { text-align: center; }
-      .pv-google-banner__action { justify-self: center; }
+      .pv-google-banner__copy { grid-column: 2; grid-row: 1; transform: none; }
+      .pv-google-banner__title { text-align: start; font-size: 16px; }
 
+      /* show the sub heading on mobile too */
+      .pv-google-banner__description {
+        display: block;
+        margin: 2px 0 0;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      /* action collapses to a compact round arrow button */
+      .pv-google-banner__action {
+        grid-column: 3; grid-row: 1;
+        justify-self: center; align-self: center;
+        inline-size: auto; min-block-size: 0;
+      }
+      .pv-google-banner__label { display: none; }
+      .pv-google-banner__pill {
+        inline-size: 40px; block-size: 40px; min-block-size: 40px;
+        gap: 0;
+        padding-inline: 0;
+        border-radius: 50%;
+      }
+      .pv-google-banner__icon {
+        inline-size: 22px; block-size: 22px;
+        background: transparent;
+        color: var(--pv-cta-ink);
+      }
+      .pv-google-banner__icon svg { inline-size: 14px; block-size: 14px; }
     }
 
     @media (min-width: 768px) {
@@ -280,7 +322,8 @@
         .pv-google-banner__description {
           display: block;
           margin: 4px 0 0;
-          color: #ccdcf4;
+          color: #fff;
+          font-size: 16px;
         }
 
         .pv-google-banner__action { grid-column: 3; grid-row: 1; inline-size: 190px; min-block-size: 46px; font-size: 13px; }
@@ -313,13 +356,12 @@
               <img class="pv-google-banner__wordmark" src="prajavani-wordmark.svg" width="171" height="38" alt="">
             </div>
             <div class="pv-google-banner__copy">
-              <p class="pv-google-banner__title" id="pv-favorites-title">ಗೂಗಲ್‌ನಲ್ಲಿ <strong>ಇನ್ನಷ್ಟು ಪ್ರಜಾವಾಣಿ</strong></p>
-              <p class="pv-google-banner__description">ಮೆಚ್ಚಿನ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿದರೆ ನಮ್ಮ ಸುದ್ದಿಗಳು ಹೆಚ್ಚಾಗಿ ಕಾಣಬಹುದು</p>
+              <p class="pv-google-banner__title" id="pv-favorites-title">ಗೂಗಲ್‌ನಲ್ಲಿ <strong>ಪ್ರಜಾವಾಣಿ</strong></p>
+              <p class="pv-google-banner__description">ನಿರಂತರ ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿಗಳಿಗೆ ಇಲ್ಲಿ ಕ್ಲಿಕ್ಕಿ</p>
             </div>
-            <a class="pv-google-banner__action" href="https://www.google.com/preferences/favorites?q=prajavani.net" aria-label="Add to favorites to see more Prajavani stories on Google" lang="en">
+            <a class="pv-google-banner__action" href="https://www.google.com/preferences/favorites?q=prajavani.net" aria-label="ಮೆಚ್ಚಿನ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ">
               <span class="pv-google-banner__pill">
-                <span class="pv-google-banner__google-mark" aria-hidden="true"></span>
-                <span>Add to favorites</span>
+                <span class="pv-google-banner__label">ಮೆಚ್ಚಿನ ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</span>
                 <span class="pv-google-banner__icon" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                     <path d="M4 12 12 4M5 4h7v7" />
@@ -333,13 +375,12 @@
               <img class="pv-google-banner__wordmark" src="prajavani-wordmark.svg" width="171" height="38" alt="">
             </div>
             <div class="pv-google-banner__copy">
-              <p class="pv-google-banner__title" id="pv-discover-title"><strong lang="en">Discover</strong>ನಲ್ಲಿ ಹೊಸ ಸುದ್ದಿ ನೋಡಿ</p>
-              <p class="pv-google-banner__description"><span lang="en">Discover</span> ಫೀಡ್ ಹುಡುಕಲು Google ಮಾರ್ಗದರ್ಶಿ ನೋಡಿ</p>
+              <p class="pv-google-banner__title" id="pv-discover-title">ಇಲ್ಲಿ <strong>ಕ್ಲಿಕ್‌ ಮಾಡಿ</strong>,</p>
+              <p class="pv-google-banner__description">ಮೊಬೈಲ್‌ನಲ್ಲಿ ಪ್ರಜಾವಾಣಿ ನಿರಂತರ ಅಪ್‌ಡೇಟ್‌ ಪಡೆಯಿರಿ</p>
             </div>
-            <a class="pv-google-banner__action" href="https://support.google.com/websearch/answer/2819496?hl=en-IN" aria-label="Google Discover guide to finding stories in your feed" lang="en">
+            <a class="pv-google-banner__action" href="https://support.google.com/websearch/answer/2819496?hl=en-IN" aria-label="ಈಗಲೇ ನೋಡಿ">
               <span class="pv-google-banner__pill">
-                <span class="pv-google-banner__google-mark" aria-hidden="true"></span>
-                <span>Google Discover</span>
+                <span class="pv-google-banner__label">ಈಗಲೇ ನೋಡಿ</span>
                 <span class="pv-google-banner__icon" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
                     <path d="M4 12 12 4M5 4h7v7" />
@@ -433,14 +474,14 @@
         .fcta-row--a { font-size: 13px; }
         .fcta-atext { display: inline-flex; align-items: center; gap: 5px; }
 
-        /* plus button on line B — small white circle with a red "+" */
+        /* plus button on line B — small yellow circle with a red "+" */
         .fcta-plus {
           display: inline-grid;
           place-items: center;
           inline-size: 15px; block-size: 15px;
           border-radius: 50%;
-          background: #fff;
-          color: #b2112a;
+          background: #ffc83d;
+          color: #000;
           font-size: 12px;
           font-weight: 800;
           line-height: 1;
